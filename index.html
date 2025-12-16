@@ -1,0 +1,505 @@
+<<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Todo sobre las redes</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="./favicon.ico" type="image/x-icon"/>
+
+    <style>
+        /* ====== PALETA ROSA ====== */
+        :root {
+            --bg-dark: #0f172a;
+            --bg-soft: #1e1b2e;
+            --accent-pink: #ff69b4;
+            --accent-pink-soft: #ff85c2;
+            --accent-pink-strong: #ff4fa3;
+            --accent-purple: #d946ef;
+            --text-light: #f8f1f8;
+            --border-light: rgba(255, 255, 255, 0.12);
+        }
+
+        /* ====== ESTILOS GENERALES ====== */
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark), var(--bg-soft));
+            color: var(--text-light);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* ====== CABECERA ====== */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .nav-bar {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0.8rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--accent-pink);
+            text-shadow: 0 0 6px rgba(255,105,180,0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a {
+            padding: 0.35rem 0.7rem;
+            border-radius: 999px;
+            transition: background 0.25s, transform 0.1s;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255,133,194,0.25);
+            transform: translateY(-1px);
+        }
+
+        /* ====== MENÚ HAMBURGUESA ====== */
+        .nav-toggle { display: none; }
+
+        .nav-toggle-label {
+            display: none;
+            cursor: pointer;
+            padding: 0.3rem;
+            border-radius: 999px;
+        }
+
+        .nav-toggle-label span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--text-light);
+            margin: 4px 0;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .nav-toggle:checked + .nav-toggle-label span:nth-child(1) {
+            transform: translateY(6px) rotate(45deg);
+        }
+
+        .nav-toggle:checked + .nav-toggle-label span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-toggle:checked + .nav-toggle-label span:nth-child(3) {
+            transform: translateY(-6px) rotate(-45deg);
+        }
+
+        .nav-toggle:checked ~ .nav-links {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* ====== CONTENEDOR ====== */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 1.5rem 1rem 3rem;
+        }
+
+        /* ====== HERO ====== */
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(0, 1.6fr);
+            gap: 1.5rem;
+            align-items: center;
+            margin-top: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-text h1 {
+            font-size: 2.1rem;
+            margin-bottom: 0.4rem;
+            color: var(--accent-pink-soft);
+            text-shadow: 0 0 8px rgba(255,133,194,0.4);
+        }
+
+        .hero-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            padding: 0.25rem 0.6rem;
+            border-radius: 999px;
+            color: var(--accent-purple);
+            border: 1px solid var(--accent-purple);
+            background: rgba(217,70,239,0.15);
+            margin-bottom: 0.6rem;
+        }
+
+        .hero-card {
+            background: rgba(22, 18, 40, 0.95);
+            border-radius: 1rem;
+            padding: 1rem 1.1rem;
+            border: 1px solid rgba(255,105,180,0.4);
+            box-shadow: 0 18px 45px rgba(255,105,180,0.18);
+        }
+
+        .pill {
+            font-size: 0.75rem;
+            padding: 0.5rem 0.7rem;
+            border-radius: 999px;
+            background: rgba(255,105,180,0.2);
+            border: 1px solid var(--accent-pink);
+            color: var(--accent-pink-soft);
+			margin: 0.2rem;
+        }
+		.hero-pill-list {
+			display: grid;
+			padding: 0.5rem;
+		}
+
+        /* ====== SECCIONES ====== */
+        .section h2 {
+            font-size: 1.45rem;
+            margin-bottom: 0.3rem;
+            color: var(--accent-pink-soft);
+            text-shadow: 0 0 6px rgba(255,105,180,0.3);
+        }
+
+        .section-subtitle {
+            opacity: 0.85;
+            margin-bottom: 1rem;
+        }
+
+        .card {
+            background: rgba(30, 24, 44, 0.95);
+            border-radius: 1rem;
+            padding: 1rem 1.1rem;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 14px 35px rgba(255,105,180,0.18);
+        }
+
+        .steps li::before {
+            background: var(--accent-purple);
+        }
+
+        /* ====== HERRAMIENTAS ====== */
+        .tool-card {
+            background: rgba(18, 12, 26, 0.98);
+            border-radius: 0.9rem;
+            padding: 0.9rem;
+            border: 1px solid rgba(255,133,194,0.35);
+            box-shadow: 0 12px 30px rgba(255,105,180,0.12);
+			margin: 0.3rem;
+        }
+
+        .tool-tag {
+            border-color: var(--accent-pink-soft);
+            color: var(--accent-pink-soft);
+            padding: 0.2rem 0.5rem;
+            border-radius: 999px;
+            font-size: 0.7rem;
+        }
+
+        /* ====== TEMA LIBRE ====== */
+		
+		        .extra-topic {
+            display: grid;
+			grid-template-columns: 3fr 1fr;
+            gap: 1.2rem;
+            align-items: stretch;
+        }
+        .extra-main {
+            background: rgba(30, 24, 44, 0.95);
+            border-radius: 1rem;
+            padding: 1rem 1.1rem;
+            border: 1px solid rgba(255,133,194,0.25);
+			margin 0.4rem ;
+        }
+
+        .extra-side {
+            background: rgba(18, 14, 26, 0.95);
+            border-radius: 1rem;
+            padding: 0.9rem 1rem;
+            border: 1px solid rgba(217,70,239,0.3);
+			margin 0.4rem ;
+        }
+
+        .topic-tag {
+            display: inline-block;
+            margin: 0.17rem;
+            padding: 0.25rem 0.6rem;
+            background: rgba(255,105,180,0.2);
+            border: 1px solid var(--accent-pink);
+            border-radius: 999px;
+            color: var(--accent-pink-soft);
+            font-size: 0.75rem;
+			margin 0.4rem ;
+        }
+
+
+
+        /* ====== GALERÍA ====== */
+        .gallery-grid {
+            display: grid;
+			grid-template-columns: repeat(4, 1fr);
+            gap: 0.8rem;
+        }
+
+		@media (max-width: 900px) {
+			.gallery-grid {
+				grid-template-columns: repeat(2, 1fr);
+			}
+		}
+
+		@media (max-width: 500px) {
+			.gallery-grid {
+				grid-template-columns: 1fr;
+			}
+		}
+
+        .gallery-item {
+            background: rgba(30, 24, 44, 0.9);
+            border-radius: 0.9rem;
+            padding: 0.7rem;
+            border: 1px solid rgba(255,133,194,0.25);
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 180px;
+            border-radius: 0.5rem;
+            display: block;
+            margin-bottom: 0.4rem;
+            object-fit: cover;
+        }
+		
+		.gallery-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(255,105,180,0.25);
+        }
+        
+
+        /* ====== FOOTER ====== */
+        footer {
+            margin-top: 2rem;
+            text-align: center;
+            padding: 1rem 0;
+            color: var(--text-light);
+            opacity: 0.7;
+        }
+
+        /* ====== RESPONSIVE ====== */
+        @media (max-width: 720px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .extra-topic {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                right: 1rem;
+                left: 1rem;
+                background: rgba(18, 14, 26, 0.98);
+                border-radius: 0.9rem;
+                padding: 0.7rem;
+                flex-direction: column;
+                gap: 0.4rem;
+                opacity: 0;
+                transform: translateY(-10px);
+                pointer-events: none;
+                transition: opacity 0.25s, transform 0.25s;
+            }
+
+            .nav-toggle-label {
+                display: block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ====== CABECERA ====== -->
+    <header>
+        <div class="nav-bar">
+            <div class="logo">Instalaciones de redes</div>
+
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+            <label for="nav-toggle" class="nav-toggle-label" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+
+            <nav class="nav-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#crimpar">Crimpar cable</a>
+                <a href="#herramientas">Herramientas</a>
+                <a href="#tema-libre">Instalación de una red doméstica segura</a>
+                <a href="#galeria">Galería</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- PORTADA -->
+        <section id="inicio" class="hero">
+            <div class="hero-text">
+                <span class="hero-tag">Web del curso 25/26</span>
+                <h1>Introducción a las Redes de Datos</h1>
+                <p>
+                    En esta página aprenderás los conceptos fundamentales relacionados con redes de datos,
+                    cómo crimpar un cable de red correctamente, qué herramientas usar para analizar conexiones
+                    y otros recursos útiles para iniciarte en el mundo del networking.
+                </p>
+            </div>
+
+            <aside class="hero-card">
+                <h2>Contenido de la web</h2>
+                <p>Utiliza el menú superior para navegar por todas las secciones.</p>
+
+                <div class="hero-pill-list">
+                    <span class="pill">Crimpar un cable</span>
+                    <span class="pill">Herramientas de análisis</span>
+                    <span class="pill">Galería</span>
+                    <span class="pill">Instalación de una red doméstica segura</span>
+                </div>
+            </aside>
+        </section>
+
+        <!-- CRIMPAR -->
+        <section id="crimpar" class="section">
+            <h2>Cómo crimpar un cable de red</h2>
+            <p class="section-subtitle">Sigue estos pasos básicos para preparar y crimpar un cable Ethernet correctamente.</p>
+
+            <div class="card">
+                <h3>Pasos básicos</h3>
+                <ol class="steps">
+                    <li>Corta el extremo del cable UTP y retira unos 2 cm de cubierta exterior con la pelacables.</li>
+                    <li>Separa los pares, desenrólalos y ordénalos según el estándar T568B o T568A.</li>
+                    <li>Alinea los hilos, córtalos rectos y colócalos dentro del conector RJ45 asegurándote de que tocan el fondo.</li>
+                    <li>Introduce el conector en la crimpadora y presiónala con firmeza hasta escuchar el clic.</li>
+                    <li>Repite el proceso en el otro extremo y comprueba la conexión con un tester.</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- HERRAMIENTAS -->
+        <section id="herramientas" class="section">
+            <h2>Herramientas de análisis de redes</h2>
+            <p class="section-subtitle">Algunas herramientas esenciales para diagnosticar, analizar y evaluar redes.</p>
+
+            <div class="tool-grid">
+                <article class="tool-card">
+                    <span class="tool-tag">Comando</span>
+                    <h4>ping</h4>
+                    <p>Permite verificar si un dispositivo responde en la red. Sirve para comprobar conectividad y latencia.</p>
+                </article>
+
+                <article class="tool-card">
+                    <span class="tool-tag">Comando</span>
+                    <h4>ipconfig / ip addr</h4>
+                    <p>Muestran la configuración de red: dirección IP, máscara, puerta de enlace y adaptadores.</p>
+                </article>
+
+                <article class="tool-card">
+                    <span class="tool-tag">Programa</span>
+                    <h4>Wireshark</h4>
+                    <p>Analizador de protocolos que permite capturar tráfico en tiempo real.</p>
+                </article>
+
+                <article class="tool-card">
+                    <span class="tool-tag">Herramienta</span>
+                    <h4>Nmap</h4>
+                    <p>Escáner de red que identifica dispositivos, puertos abiertos y servicios activos.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- INSTALACIÓN SEGURA -->
+        <section id="tema-libre" class="section">
+            <h2>Instalación de una red doméstica segura</h2>
+            <p class="section-subtitle">Cómo montar una red en casa de manera eficiente, estable y protegida.</p>
+
+            <div class="extra-topic">
+                <div class="extra-main">
+                    <h3>Buenas prácticas para una red estable y protegida</h3>
+                    <p>
+                        Al instalar una red doméstica, es clave ubicar el router en una zona central, usar cables Ethernet
+                        cuando se requiera estabilidad y mantener el firmware actualizado.  
+                        Utilizar WPA3, contraseñas robustas y una red de invitados mejora considerablemente la seguridad.
+                    </p>
+                </div>
+
+                <aside class="extra-side">
+                    <h4>Conceptos clave</h4>
+                    <div class="tag-cloud">
+                        <span class="topic-tag">WPA3</span>
+                        <span class="topic-tag">Router</span>
+                        <span class="topic-tag">Cableado</span>
+                        <span class="topic-tag">Seguridad</span>
+                    </div>
+
+                    <p>Índice:</p>
+                    <ul>
+                        <li>Planificación</li>
+                        <li>Optimización Wi-Fi</li>
+                        <li>Seguridad</li>
+                    </ul>
+                </aside>
+            </div>
+        </section>
+
+        <!-- GALERÍA -->
+        <section id="galeria" class="section">
+            <h2>Galería de fotos</h2>
+            <p class="section-subtitle">Ejemplos visuales relacionados con redes y montaje.</p>
+
+            <div class="gallery-grid">
+                <article class="gallery-item">
+                    <img src="./crimpadora.png" alt="Crimpadora y cable">
+                    <p>Crimpadora con cable UTP</p>
+                </article>
+
+                <article class="gallery-item">
+                    <img src="./rj-45.png" alt="Conectores RJ45">
+                    <p>Conectores RJ45</p>
+                </article>
+
+                <article class="gallery-item">
+                    <img src="./tester.png" alt="Tester de red">
+                    <p>Comprobación con tester</p>
+                </article>
+
+                <article class="gallery-item">
+                    <img src="./cable.png" alt="Cable terminado">
+                    <p>Cable terminado</p>
+                </article>
+            </div>
+        </section>
+
+        <footer>
+            Página creada y modificada por: YhonRueda
+        </footer>
+    </main>
+</body>
+</html>
